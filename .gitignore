@@ -1,0 +1,9 @@
+*.class
+out/
+bin/
+.vscode/
+.idea/
+
+# Guia de la practica (nunca se commitea)
+parte1.md
+**/parte1.md

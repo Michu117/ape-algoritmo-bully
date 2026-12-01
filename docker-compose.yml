@@ -1,0 +1,4 @@
+services:
+  bully:
+    build: .
+    container_name: practica-bully
