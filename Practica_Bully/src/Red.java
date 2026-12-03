@@ -53,15 +53,17 @@ public class Red {
         return contadores.get(tipo);
     }
 
-    // Muestra cuántos mensajes se enviaron en total y por tipo
+    // Total de mensajes de la elección (el PING de detección no se cuenta)
+    public int totalEleccion() {
+        return contar(TipoMensaje.ELECTION) + contar(TipoMensaje.OK) + contar(TipoMensaje.COORDINATOR);
+    }
+
+    // Muestra cuántos mensajes de la elección se enviaron, por tipo y en total
     public void mostrarResumen() {
-        int total = 0;
-        System.out.println("Resumen de mensajes:");
-        for (TipoMensaje tipo : TipoMensaje.values()) {
-            System.out.printf("  %-12s %d%n", tipo, contar(tipo));
-            total += contar(tipo);
-        }
-        System.out.println("  Total        " + total);
+        System.out.println("Mensajes ELECTION:     " + contar(TipoMensaje.ELECTION));
+        System.out.println("Mensajes OK:           " + contar(TipoMensaje.OK));
+        System.out.println("Mensajes COORDINATOR:  " + contar(TipoMensaje.COORDINATOR));
+        System.out.println("Total de mensajes:     " + totalEleccion());
     }
 
     private void esperar(int milisegundos) {
