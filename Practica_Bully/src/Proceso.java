@@ -18,9 +18,9 @@ public class Proceso {
         return red.enviar(this, destino, tipo);
     }
 
-    // Indica si este proceso se considera a sí mismo el coordinador
+    // Indica si este proceso es el coordinador (un proceso caído no puede serlo)
     public boolean esCoordinador() {
-        return coordinador == id;
+        return activo && coordinador == id;
     }
 
     @Override

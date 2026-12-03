@@ -3,4 +3,4 @@ WORKDIR /app
 COPY src/ ./src/
 RUN javac -d out src/*.java
 ENTRYPOINT ["java", "-cp", "out", "Main"]
-CMD ["parte2"]
+CMD ["simulacion"]
